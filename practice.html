@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BonjourBasics | Practice</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA Manifest Link -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a365d">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="images/logo.jpg" alt="BonjourBasics Logo">
+                BonjourBasics
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="practice.html">Practice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tips.html">Tips & Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="fw-bold mb-3">10-Question Beginner French Quiz</h1>
+        <p class="text-muted">Test your knowledge of greetings, numbers, days, and basic verbs.</p>
+
+        <div id="quiz-questions"></div>
+
+        <button type="button" class="btn btn-primary btn-lg mt-3" onclick="gradeQuiz()">Submit Quiz</button>
+        <div id="quiz-result" class="alert mt-4 d-none" role="alert"></div>
+
+        <div class="text-end mt-4">
+            <a href="tips.html" class="btn btn-outline-primary">Next: Tips & Resources &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 mt-auto">
+        <small>&copy; 2026 BonjourBasics — Beginner French Guide</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const quizData = [
+            {
+                question: "1. How do you say 'Hello' or 'Good morning' in French?",
+                options: ["Au revoir", "Bonjour", "Merci", "Bonsoir"],
+                answer: 1
+            },
+            {
+                question: "2. What does 'Comment ça va ?' mean?",
+                options: ["What is your name?", "Where are you from?", "How is it going?", "See you later"],
+                answer: 2
+            },
+            {
+                question: "3. Which word means 'Goodbye'?",
+                options: ["Salut", "À bientôt", "Au revoir", "Ça va bien"],
+                answer: 2
+            },
+            {
+                question: "4. How do you say the number '5' in French?",
+                options: ["Trois", "Cinq", "Sept", "Neuf"],
+                answer: 1
+            },
+            {
+                question: "5. Which day of the week is 'Lundi'?",
+                options: ["Monday", "Wednesday", "Friday", "Sunday"],
+                answer: 0
+            },
+            {
+                question: "6. What does 'Quelle heure est-il ?' ask?",
+                options: ["How old are you?", "What day is it?", "What time is it?", "How are you?"],
+                answer: 2
+            },
+            {
+                question: "7. Which pronoun means 'I' in French?",
+                options: ["Tu", "Il", "Nous", "Je"],
+                answer: 3
+            },
+            {
+                question: "8. How do you say 'I am' using the verb être?",
+                options: ["J'ai", "Je suis", "Tu es", "Il est"],
+                answer: 1
+            },
+            {
+                question: "9. How do you say 'I have' using the verb avoir?",
+                options: ["J'ai", "Je suis", "Tu as", "Nous avons"],
+                answer: 0
+            },
+            {
+                question: "10. Which letter at the end of French words is usually silent?",
+                options: ["The letter 'a'", "The letter 's'", "The letter 'o'", "The letter 'é'"],
+                answer: 1
+            }
+        ];
+
+        const quizContainer = document.getElementById("quiz-questions");
+
+        quizData.forEach((item, qIndex) => {
+            let optionsHTML = "";
+            item.options.forEach((option, oIndex) => {
+                optionsHTML += `
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question${qIndex}" id="q${qIndex}_o${oIndex}" value="${oIndex}">
+                        <label class="form-check-label" for="q${qIndex}_o${oIndex}">${option}</label>
+                    </div>
+                `;
+            });
+
+            quizContainer.innerHTML += `
+                <div class="card p-3 mb-3 shadow-sm" id="card-${qIndex}">
+                    <h5 class="mb-2">${item.question}</h5>
+                    ${optionsHTML}
+                </div>
+            `;
+        });
+
+        function gradeQuiz() {
+            let score = 0;
+
+            quizData.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="question${qIndex}"]:checked`);
+                const card = document.getElementById(`card-${qIndex}`);
+                card.classList.remove("border-success", "border-danger", "border", "border-2");
+
+                if (selected && parseInt(selected.value) === item.answer) {
+                    score++;
+                    card.classList.add("border", "border-success", "border-2");
+                } else {
+                    card.classList.add("border", "border-danger", "border-2");
+                }
+            });
+
+            const resultBox = document.getElementById("quiz-result");
+            resultBox.classList.remove("d-none", "alert-success", "alert-warning");
+            resultBox.classList.add(score >= 7 ? "alert-success" : "alert-warning");
+            resultBox.innerHTML = `<strong>You scored ${score} out of ${quizData.length}!</strong> Review any red-outlined cards above to check your answers.`;
+        }
+    </script>
+
+    <!-- Service Worker Registration Script -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('Service Worker registered successfully. Scope:', reg.scope))
+            .catch(err => console.log('Service Worker registration failed:', err));
+        });
+      }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BonjourBasics | Tips & Resources</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA Manifest Link -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a365d">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="images/logo.jpg" alt="BonjourBasics Logo">
+                BonjourBasics
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li>
+                    <li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tips.html">Tips & Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="fw-bold mb-3">Tips & Resources</h1>
+        <p class="lead">Avoid common beginner pitfalls, build solid study habits, and explore helpful tools to continue your French journey.</p>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-6">
+                <div class="card h-100 p-4 shadow-sm">
+                    <h3 class="fw-bold">Common Mistakes & Pronunciation Traps</h3>
+                    <ul class="mb-0">
+                        <li class="mb-2"><strong>Pronouncing Silent Consonants:</strong> Remember not to pronounce ending consonants (like <em>s, t, x</em>) unless a liaison rule applies.</li>
+                        <li class="mb-2"><strong>False Friends (Faux Amis):</strong> Watch out for words that look like English words but mean something else (e.g., <em>actuellement</em> means "currently," not "actually").</li>
+                        <li><strong>Gender of Nouns:</strong> French nouns are either masculine or feminine (<em>le</em> vs. <em>la</em>), which affects adjectives and articles.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 p-4 shadow-sm">
+                    <h3 class="fw-bold">Pro Study Tips</h3>
+                    <ul class="mb-0">
+                        <li class="mb-2"><strong>Consistency over Cramming:</strong> Practice for 10–15 minutes every single day rather than trying to memorize everything in one long session.</li>
+                        <li class="mb-2"><strong>Immerse Your Ears:</strong> Listen to French music, podcasts, or watch beginner videos to get used to natural rhythm and intonation.</li>
+                        <li><strong>Practice Aloud:</strong> Speak your French words and phrases out loud instead of just reading them silently to train your mouth muscles.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4 shadow-sm mt-4">
+            <h3 class="fw-bold">External Learning Resources</h3>
+            <ul class="mb-0">
+                <li class="mb-2"><strong>Online Dictionaries:</strong> <a href="https://www.wordreference.com/" target="_blank">WordReference</a> and <a href="https://www.linguee.com/" target="_blank">Linguee</a> for translations and conjugations.</li>
+                <li class="mb-2"><strong>Podcasts & Audio:</strong> <a href="https://coffeebreaklanguages.com/coffeebreakfrench/" target="_blank">Coffee Break French</a> and <a href="https://www.newsinslowfrench.com/" target="_blank">News in Slow French</a> for beginner listening practice.</li>
+                <li><strong>Reading Materials:</strong> Look for simple bilingual children's books or news sites designed for language learners.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 mt-auto">
+        <small>&copy; 2026 BonjourBasics — Beginner French Guide</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Service Worker Registration Script -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('Service Worker registered successfully. Scope:', reg.scope))
+            .catch(err => console.log('Service Worker registration failed:', err));
+        });
+      }
+    </script>
+</body>
+</html>

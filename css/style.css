@@ -1,0 +1,92 @@
+:root {
+    --brand-cream: #faf7f0;
+    --brand-navy: #1a365d;
+    --brand-red: #d9383a;
+    --brand-light-blue: #e8eff7;
+}
+
+body {
+    background-color: var(--brand-cream);
+    color: var(--brand-navy);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Responsive Bootstrap Navbar Customization */
+.navbar {
+    background-color: var(--brand-navy);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand img {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffd166 !important;
+}
+
+/* Buttons & Cards */
+.btn-primary {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-navy);
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-red);
+    border-color: var(--brand-red);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* Audio Pronunciation Buttons */
+.btn-speak {
+    background-color: var(--brand-light-blue);
+    color: var(--brand-navy);
+    border: 1px solid var(--brand-navy);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-speak:hover {
+    background-color: var(--brand-navy);
+    color: #ffffff;
+}
+
+/* Checklist Strikethrough Effect */
+.checklist-item:checked + label {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+footer {
+    background-color: var(--brand-navy);
+    color: #ffffff;
+}

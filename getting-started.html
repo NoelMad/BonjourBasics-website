@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BonjourBasics | Getting Started</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA Manifest Link -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a365d">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="images/logo.jpg" alt="BonjourBasics Logo">
+                BonjourBasics
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="getting-started.html">Getting Started</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutorial.html">Tutorial</a></li>
+                    <li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tips.html">Tips & Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="fw-bold mb-3">Getting Started</h1>
+        <p class="lead">Prepare yourself with the right mindset, tools, and background knowledge before jumping into French vocabulary.</p>
+
+        <!-- Interactive Readiness Checklist -->
+        <div class="card p-4 shadow-sm mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fw-bold mb-0">1. Basic Tools Checklist</h3>
+                <span id="checklist-status" class="badge bg-secondary fs-6">0 of 3 items ready</span>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input checklist-item" type="checkbox" id="tool1">
+                <label class="form-check-label" for="tool1"><strong>Notebook and Pen:</strong> Recommended for writing down new French words and practicing spellings by hand.</label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input checklist-item" type="checkbox" id="tool2">
+                <label class="form-check-label" for="tool2"><strong>Microphone / Audio Playback Device:</strong> Essential for listening to native pronunciation and recording your own voice.</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input checklist-item" type="checkbox" id="tool3">
+                <label class="form-check-label" for="tool3"><strong>Flashcard App (Optional):</strong> Digital tools like Anki or Quizlet to review vocabulary over time.</label>
+            </div>
+        </div>
+
+        <!-- French Alphabet & Pronunciation Basics + Visuals -->
+        <div class="card p-4 shadow-sm mb-4">
+            <h3 class="fw-bold">2. French Alphabet & Pronunciation Basics</h3>
+            <ul class="mb-3">
+                <li class="mb-2"><strong>Vowels:</strong> French vowels (a, e, i, o, u, y) have distinct, clean sounds compared to English. For example, the letter "u" is pronounced with rounded lips.</li>
+                <li class="mb-2"><strong>Silent Letters:</strong> Consonants at the end of French words (like <em>s, t, x, d</em>) are usually silent unless followed by a word starting with a vowel (<em>liaison</em>).</li>
+                <li><strong>Accents:</strong> Accent marks like the acute (é), grave (è), and cedille (ç) change how a vowel sounds or how a letter is pronounced.</li>
+            </ul>
+
+            <!-- Instructional Illustration 1 & Annotated Diagram -->
+            <div class="row g-3 mt-2 text-center">
+                <div class="col-md-6">
+                    <figure class="border rounded p-3 bg-white h-100 mb-0 d-flex flex-column justify-content-between">
+                        <img src="images/vowel-pronunciation-shape-illustration.jpg" alt="French Vowel Pronunciation Illustration" class="img-fluid rounded mb-2" style="height: 320px; object-fit: contain; width: 100%;">
+                        <figcaption class="text-muted small mt-auto"><strong>Illustration 1:</strong> Lip positioning for crisp French vowel sounds.</figcaption>
+                    </figure>
+                </div>
+                <div class="col-md-6">
+                    <figure class="border rounded p-3 bg-white h-100 mb-0 d-flex flex-column justify-content-between">
+                        <img src="images/Sentence_Anatomy_Illustration.jpg" alt="Annotated French Sentence Diagram" class="img-fluid rounded mb-2" style="height: 320px; object-fit: contain; width: 100%;">
+                        <figcaption class="text-muted small mt-auto"><strong>Annotated Diagram:</strong> Anatomy of a French sentence, silent letters, and accents.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4 shadow-sm mb-4">
+            <h3 class="fw-bold">3. Core Mindset</h3>
+            <ul class="mb-0">
+                <li class="mb-2"><strong>Embrace Mistakes:</strong> Learning a new language involves trial and error—making mistakes is a natural part of becoming fluent.</li>
+                <li class="mb-2"><strong>Consistency over Intensity:</strong> Practicing for just 10–15 minutes every day is much more effective than cramming once a week.</li>
+                <li><strong>Patience:</strong> Be patient with yourself as your brain adapts to new sounds and sentence structures.</li>
+            </ul>
+        </div>
+
+        <div class="text-end">
+            <a href="tutorial.html" class="btn btn-primary btn-lg">Next: Core Tutorial &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 mt-auto">
+        <small>&copy; 2026 BonjourBasics — Beginner French Guide</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Service Worker Registration Script -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('Service Worker registered successfully. Scope:', reg.scope))
+            .catch(err => console.log('Service Worker registration failed:', err));
+        });
+      }
+    </script>
+</body>
+</html>
